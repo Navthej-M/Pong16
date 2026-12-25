@@ -5,9 +5,9 @@ BUILD_DIR = build
 ISO_ROOT = $(BUILD_DIR)/iso_root
 SRC = src/MAIN.ASM
 
-RAW_BIN = $(BUILD_DIR)/flappy16.bin
-DISK_IMG = $(BUILD_DIR)/flappy16.img
-ISO_IMG = $(BUILD_DIR)/flappy16.iso
+RAW_BIN = $(BUILD_DIR)/pong16.bin
+DISK_IMG = $(BUILD_DIR)/pong16.img
+ISO_IMG = $(BUILD_DIR)/pong16.iso
 
 QEMU = qemu-system-i386
 QEMU_EXTRA_FLAGS = -display sdl
@@ -58,8 +58,8 @@ iso: $(ISO_IMG)
 $(ISO_IMG): $(DISK_IMG)
 	@rm -rf $(ISO_ROOT)
 	@mkdir -p $(ISO_ROOT)
-	cp $(DISK_IMG) $(ISO_ROOT)/flappy16.img
-	xorriso -as mkisofs -b flappy16.img -o $(ISO_IMG) $(ISO_ROOT)
+	cp $(DISK_IMG) $(ISO_ROOT)/pong16.img
+	xorriso -as mkisofs -b pong16.img -o $(ISO_IMG) $(ISO_ROOT)
 
 emulate-qemu: image
 	$(QEMU) $(QEMU_EXTRA_FLAGS) -hda $(DISK_IMG)
